@@ -1,0 +1,23 @@
+
+> resource@0.1.0 dev
+> next dev
+
+   ▲ Next.js 14.1.0
+   - Local:        http://localhost:3000
+   - Environments: .env
+
+ ✓ Ready in 3.6s
+ ○ Compiling /allocations ...
+ ✓ Compiled /allocations in 1377ms (503 modules)
+ ○ Compiling /favicon.ico ...
+ ✓ Compiled /favicon.ico in 1087ms (531 modules)
+ ○ Compiling /api/allocations ...
+ ✓ Compiled /api/allocations in 966ms (314 modules)
+Received Allocation Payload: {"faculty_id":"2","resource_id":"2","start_time":"","end_time":""}
+Received Allocation Payload: {"faculty_id":"2","resource_id":"2","start_time":"","end_time":""}
+Received Allocation Payload: {"faculty_id":"2","resource_id":"2","start_time":"2026-02-05T10:00","end_time":"2026-02-05T11:00"}
+ ✓ Compiled in 202ms (268 modules)
+ ✓ Compiled in 1675ms (268 modules)
+ ✓ Compiled in 2.4s (503 modules)
+ ✓ Compiled in 457ms (268 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename 'D:\resource_management\resource\.next\cache\webpack\server-development\2.pack.gz_' -> 'D:\resource_management\resource\.next\cache\webpack\server-development\2.pack.gz'

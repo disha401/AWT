@@ -1,0 +1,147 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model faculties {
+  faculty_id   Int           @id @default(autoincrement())
+  name         String        @db.VarChar(100)
+  email        String        @unique @db.VarChar(100)
+  department   String        @db.VarChar(100)
+  designation  String        @db.VarChar(100)
+  created_at   DateTime      @default(now())
+  users        users[]
+  allocations  allocations[]
+}
+
+model allocations {
+  allocation_id Int        @id @default(autoincrement())
+  faculty_id    Int
+  resource_id   Int
+  start_time    DateTime
+  end_time      DateTime
+  status        String     @default("PENDING") @db.VarChar(20)
+  created_at    DateTime   @default(now())
+  faculty       faculties  @relation(fields: [faculty_id], references: [faculty_id])
+  resource      resources  @relation(fields: [resource_id], references: [resource_id])
+}
+
+model users {
+  user_id     Int        @id @default(autoincrement())
+  name        String     @db.VarChar(100)
+  email       String     @unique @db.VarChar(100)
+  role        String     @db.VarChar(20)
+  password    String     @db.VarChar(255)
+  created_at  DateTime   @default(now())
+  faculty_id  Int?
+  faculty     faculties? @relation(fields: [faculty_id], references: [faculty_id])
+  bookings    bookings[]
+  approved    bookings[] @relation("approvedBookings")
+  assignedTasks maintenance[] @relation("assignedTasks")
+  feedbacks   feedback[]
+}
+
+model resource_types {
+  resource_type_id Int        @id @default(autoincrement())
+  type_name        String     @db.VarChar(100)
+  resources        resources[]
+}
+
+model buildings {
+  building_id     Int        @id @default(autoincrement())
+  building_name   String     @db.VarChar(100)
+  building_number String     @db.VarChar(50)
+  total_floors    Int
+  resources        resources[]
+}
+
+model resources {
+  resource_id       Int            @id @default(autoincrement())
+  resource_name     String         @db.VarChar(100)
+  resource_type     String         @default("General") @db.VarChar(100)
+  status            String         @default("Available") @db.VarChar(50)
+  floor_number      Int            @default(1)
+  description       String?
+  maintenance_interval_days Int?   @default(30)
+  resource_type_id  Int            @default(1)
+  building_id       Int            @default(1)
+  resource_type_rel resource_types @relation(fields: [resource_type_id], references: [resource_type_id])
+  building          buildings      @relation(fields: [building_id], references: [building_id])
+  facilities        facilities[]
+  maintenance       maintenance[]
+  bookings          bookings[]
+  cupboards         cupboards[]
+  allocations       allocations[]
+  feedbacks         feedback[]
+}
+
+model facilities {
+  facility_id  Int       @id @default(autoincrement())
+  facility_name String   @db.VarChar(100)
+  details      String?
+  resource_id  Int
+  resource     resources @relation(fields: [resource_id], references: [resource_id])
+}
+
+model maintenance {
+  maintenance_id   Int       @id @default(autoincrement())
+  maintenance_type String    @db.VarChar(100)
+  scheduled_date   DateTime
+  status           String    @db.VarChar(20)
+  notes            String?
+  resource_id      Int
+  resource         resources @relation(fields: [resource_id], references: [resource_id])
+  
+  assigned_to_id   Int?
+  assigned_to      users?    @relation("assignedTasks", fields: [assigned_to_id], references: [user_id])
+  
+}
+
+
+
+model bookings {
+  booking_id     Int       @id @default(autoincrement())
+  start_datetime DateTime
+  end_datetime   DateTime
+  status         String    @db.VarChar(20)
+  created_at     DateTime  @default(now())
+  resource_id    Int
+  user_id        Int
+  approver_id    Int?
+  resource       resources @relation(fields: [resource_id], references: [resource_id])
+  user           users     @relation(fields: [user_id], references: [user_id])
+  approver       users?    @relation("approvedBookings", fields: [approver_id], references: [user_id])
+}
+
+model cupboards {
+  cupboard_id    Int       @id @default(autoincrement())
+  cupboard_name  String    @db.VarChar(100)
+  total_shelves  Int
+  resource_id    Int
+  resource       resources @relation(fields: [resource_id], references: [resource_id])
+  shelves        shelves[]
+}
+
+model shelves {
+  shelf_id      Int       @id @default(autoincrement())
+  shelf_number  Int
+  capacity      Int
+  description   String?
+  cupboard_id   Int
+  cupboard      cupboards @relation(fields: [cupboard_id], references: [cupboard_id])
+}
+
+model feedback {
+  feedback_id   Int       @id @default(autoincrement())
+  user_id       Int
+  resource_id   Int
+  rating        Int
+  comments      String?   @db.Text
+  created_at    DateTime  @default(now())
+  user          users     @relation(fields: [user_id], references: [user_id])
+  resource      resources @relation(fields: [resource_id], references: [resource_id])
+}

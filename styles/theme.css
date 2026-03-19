@@ -1,0 +1,70 @@
+/* ===== PURPLEPINE THEME ===== */
+
+:root {
+  --purple-main: #23052e;
+  --purple-soft: #23052e;
+
+  --bg-main: #ffffff;
+  --bg-light: #f6f4f8;
+
+  --border-color: #e6e1eb;
+
+  --text-main: #3a0a4b;
+  --text-muted: #2d2c2c;
+}
+
+/* GLOBAL */
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+/* SIDEBAR */
+.sidebar {
+  background-color: var(--purple-main) !important;
+  color: #ffffff;
+}
+
+.sidebar h5 {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.sidebar .nav-link {
+  color: #d8cde2 !important;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.sidebar .nav-link:hover {
+  background-color: var(--purple-soft);
+  color: #ffffff !important;
+}
+
+/* HEADER */
+.header {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+}
+
+/* CARDS */
+.card {
+  border: 1px solid var(--border-color);
+  background-color: #ffffff;
+}
+
+.card h6 {
+  color: var(--text-muted);
+}
+
+/* BUTTON OVERRIDE */
+.btn-primary {
+  background-color: var(--purple-main);
+  border-color: var(--purple-main);
+}
+
+.btn-primary:hover {
+  background-color: var(--purple-soft);
+  border-color: var(--purple-soft);
+}
